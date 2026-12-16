@@ -1,0 +1,61 @@
+[project]
+name = "lector"
+version = "0.2.0"
+description = "Page-level diplomatic OCR and evaluation suite for historical Latin scholastic print"
+readme = "README.md"
+license = "Apache-2.0"
+authors = [
+    { name = "Julio Alonzo" },
+]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy>=2.0.0",
+    "pillow>=11.0.0",
+    "pymupdf>=1.25.0",
+    "rapidfuzz>=3.10.0",
+    "scipy>=1.14.0",
+]
+
+[project.urls]
+Repository = "https://github.com/julioalonzom/lector"
+Model = "https://huggingface.co/julioalonzom/lector-4b-v2"
+Benchmark = "https://huggingface.co/datasets/julioalonzom/lector-bench"
+
+[project.optional-dependencies]
+infer = [
+    "accelerate>=1.0.0",
+    "huggingface-hub>=0.30.0",
+    "torch>=2.5.0",
+    "transformers>=5.0.0",
+]
+vllm = [
+    "huggingface-hub>=0.30.0",
+    "vllm>=0.8.0",
+]
+mlx = [
+    "mlx>=0.32.3",
+    "mlx-vlm>=0.7.6",
+]
+macos = [
+    "pyobjc-framework-quartz>=12.2.2",
+    "pyobjc-framework-vision>=12.2.2",
+]
+
+[project.scripts]
+lector = "lector.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+cloud = [
+    "huggingface-hub>=0.30.0",
+    "modal>=1.6.1",
+]
+dev = [
+    "pytest>=9.1.1",
+]
+
+[tool.uv]
+default-groups = ["dev", "cloud"]

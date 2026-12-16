@@ -1,0 +1,4 @@
+# Scan-verified gold corrections to test pages, applied by pages.build().
+# Only overrides needed beyond pages.restore() are listed here.
+# work	stem	before	after	note
+alvarez	pg-168	^[⟦M⟧ *Pſal. 134.*]	^[⟦M⟧ *Pſal. 13.*]	restore() skips prefix substring 13 inside 134; print reads Pſal. 13.
