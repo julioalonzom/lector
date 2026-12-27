@@ -208,6 +208,16 @@ uv sync --extra vllm    # vLLM batched GPU inference
 uv sync --extra mlx     # Apple Silicon MLX inference
 ```
 
+### f or long s?
+
+`lector.fs` settles the pairs no dictionary can (*fit*/*ſit*, *fine*/*ſine*): a small classifier looks at the printed letter
+and never sees the transcription's. On 17,966 letters of held-out old-print pages it is right 99.3% of the time. It ships with its
+weights and needs macOS on Apple silicon (Apple Vision finds the words).
+
+```bash
+uv run --extra mlx --extra macos python -m lector.fs check PAGES_DIR MD_DIR --words fit,fine > sites.tsv   # <stem>.jpg against <stem>.md
+```
+
 ## Repository Layout
 
 ```text
@@ -220,6 +230,7 @@ src/lector/
   benchmark.py    Public benchmark exporter (manifest, images, transcriptions, scorer)
   audit.py        OCR witness checks for missing lines / misaligned scans
   adjudicate.py   Multi-witness discrepancy flagging and line-crop sheets
+  fs.py           f or long s? A 240k-parameter glyph classifier for the pairs no lexicon settles (fit/ſit)
   vlm.py          Optional Apple Silicon (MLX) runner
 cloud/vlm.py      Modal fine-tuning, vLLM evaluation, and Hugging Face publishing
 bench/            Paired bootstrap comparison and benchmark gold corrections
